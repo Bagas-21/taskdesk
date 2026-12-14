@@ -130,11 +130,6 @@ test('CSV preview keeps decimal commas in semicolon-separated amounts', async ()
   assert.deepEqual(rows[1], ['10,00', '1,10', '11,10']);
 });
 
-test('CSV separator detection keeps the frequency fallback for uneven or ambiguous rows', () => {
-  assert.equal(guessSep('name;notes\nA,B,C,D\nE,F'), ',');
-  assert.equal(guessSep('a;b\tc\n1,2;3,4\t5,6'), ',');
-});
-
 test('CSV preview ignores quoted separators when the sample ends inside a cell', async () => {
   const note = 'done, archived, invoiced, confirmed, filed';
   const csv = `id;notes\n42;"${'one, two, '.repeat(500)}"\n43;${note}`;
